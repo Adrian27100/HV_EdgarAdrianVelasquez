@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edgar Adrian Velasquez Duarte — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-dark:    #0d1117;
+    --bg-panel:   #161b22;
+    --bg-card:    #1c2230;
+    --accent:     #c0314f;
+    --accent-dim: #7a1a2e;
+    --text-main:  #f0e8ea;
+    --text-muted: #9e8c90;
+    --text-dim:   #5e4d52;
+    --border:     #3a2830;
+    --tag-bg:     #2a1820;
+    --tag-border: #4a2535;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 960px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--bg-dark);
+    border-right: 1px solid var(--border);
+    padding: 40px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .avatar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-dim), #0f3a60);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  .sidebar-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-main);
+    line-height: 1.3;
+  }
+
+  .sidebar-role {
+    font-size: 11px;
+    color: var(--accent);
+    text-align: center;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .contact-list .c-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .contact-list .c-value {
+    font-size: 13px;
+    color: var(--text-main);
+    word-break: break-all;
+  }
+
+  .contact-list a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    color: var(--text-main);
+    font-weight: 400;
+  }
+
+  .lang-item {
+    margin-bottom: 12px;
+  }
+
+  .lang-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 2px;
+  }
+
+  .lang-level {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .bar-track {
+    margin-top: 6px;
+    height: 3px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 44px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .header-block {}
+
+  .main-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+  }
+
+  .main-name span {
+    color: var(--accent);
+  }
+
+  .main-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin-top: 24px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+
+  .profile-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    text-align: justify;
+  }
+
+  /* Education & Courses */
+  .edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  .edu-item:last-child { margin-bottom: 0; }
+
+  .edu-left {}
+
+  .edu-degree {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .edu-institution {
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .edu-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 420px;
+  }
+
+  .edu-badge {
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: var(--accent);
+    white-space: nowrap;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  /* Skills grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .skill-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .skill-card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .skill-card .tags {
+    gap: 6px;
+  }
+
+  .skill-card .tag {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+
+  /* Soft skills */
+  .soft-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .soft-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .soft-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page {
+      box-shadow: none;
+      border-radius: 0;
+      max-width: 100%;
+      border: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="avatar-wrap">
+      <div class="avatar">EV</div>
+      <div>
+        <div class="sidebar-name">Edgar Adrian<br>Velasquez Duarte</div>
+        <div class="sidebar-role">Ing. Sistemas · En formación</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Información de contacto</div>
+      <ul class="contact-list">
+        <li>
+          <span class="c-label">Teléfono / WhatsApp</span>
+          <span class="c-value">+57 315 742 1944</span>
+        </li>
+        <li>
+          <span class="c-label">GitHub</span>
+          <a href="https://github.com/Adrian27100" target="_blank">github.com/Adrian27100</a>
+        </li>
+        <li>
+          <span class="c-label">Instagram</span>
+          <a href="https://instagram.com/adrianduartee27" target="_blank">@adrianduartee27</a>
+        </li>
+        <li>
+          <span class="c-label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/adrian-duarte-4183a6226" target="_blank">in/adrian-duarte-4183a6226</a>
+        </li>
+        <li>
+          <span class="c-label">Ubicación</span>
+          <span class="c-value">Ocaña, Norte de Santander, Colombia</span>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="section-label">Tecnologías</div>
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">Flexbox</span>
+        <span class="tag">CSS Grid</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">NetBeans</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Sistemas operativos</div>
+      <div class="tags">
+        <span class="tag">Windows 11</span>
+        <span class="tag">Windows 10</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Idiomas</div>
+
+      <div class="lang-item">
+        <div class="lang-name">Español</div>
+        <div class="lang-level">Nativo</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+      </div>
+
+      <div class="lang-item">
+        <div class="lang-name">Inglés</div>
+        <div class="lang-level">Intermedio – Aceptable (lectura, escritura y conversación)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <div class="header-block">
+      <h1 class="main-name">Edgar Adrian<br><span>Velasquez</span> Duarte</h1>
+      <p class="main-title">Estudiante de Ingeniería de Sistemas · Técnico en Sistemas</p>
+      <div class="divider"></div>
+    </div>
+
+    <!-- PERFIL -->
+    <div>
+      <div class="section-title">Perfil profesional</div>
+      <p class="profile-text">
+        Estudiante de Ingeniería de Sistemas con bases sólidas en programación orientada a objetos, desarrollo web y control de versiones. Técnico en Sistemas certificado, con capacidad de aprendizaje rápido y enfoque práctico en la resolución de problemas. Comprometido con la mejora continua, el trabajo ordenado y la aplicación real del conocimiento técnico adquirido en el entorno académico. Orientado al detalle, con habilidad para adaptarse a entornos tecnológicos cambiantes y disposición para asumir nuevos retos profesionales.
+      </p>
+    </div>
+
+    <!-- FORMACIÓN -->
+    <div>
+      <div class="section-title">Formación académica</div>
+
+      <div class="edu-item">
+        <div class="edu-left">
+          <div class="edu-degree">Pregrado en Ingeniería de Sistemas</div>
+          <div class="edu-institution">Universidad Francisco de Paula Santander Seccional Ocaña (UFPSO)</div>
+          <div class="edu-desc">Cursando actualmente los primeros semestres del programa. Adquiriendo fundamentos en programación, matemáticas aplicadas, arquitectura de sistemas y desarrollo web.</div>
+        </div>
+        <div class="edu-badge">2025 – Presente</div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-left">
+          <div class="edu-degree">Técnico en Sistemas</div>
+          <div class="edu-institution">Institución certificadora · Ocaña, Colombia</div>
+          <div class="edu-desc">Formación técnica en mantenimiento de equipos de cómputo, redes básicas, instalación de software y soporte a usuarios.</div>
+        </div>
+        <div class="edu-badge">Certificado</div>
+      </div>
+    </div>
+
+    <!-- HABILIDADES -->
+    <div>
+      <div class="section-title">Habilidades técnicas</div>
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <div class="skill-card-title">Programación</div>
+          <div class="tags">
+            <span class="tag">Java (POO)</span>
+            <span class="tag">Estructuras de control</span>
+            <span class="tag">Arrays</span>
+            <span class="tag">Algoritmos básicos</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-title">Desarrollo web</div>
+          <div class="tags">
+            <span class="tag">HTML5 semántico</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Flexbox</span>
+            <span class="tag">CSS Grid</span>
+            <span class="tag">Formularios</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-title">Control de versiones</div>
+          <div class="tags">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Commits</span>
+            <span class="tag">Push / Pull</span>
+            <span class="tag">Repositorios</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-card-title">Herramientas</div>
+          <div class="tags">
+            <span class="tag">VS Code</span>
+            <span class="tag">NetBeans</span>
+            <span class="tag">Git Bash</span>
+            <span class="tag">Microsoft Office</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- HABILIDADES BLANDAS -->
+    <div>
+      <div class="section-title">Habilidades personales</div>
+      <div class="soft-list">
+        <div class="soft-item"><div class="soft-dot"></div>Capacidad de aprendizaje autónomo y adaptación rápida a nuevas tecnologías</div>
+        <div class="soft-item"><div class="soft-dot"></div>Pensamiento analítico orientado a la resolución de problemas</div>
+        <div class="soft-item"><div class="soft-dot"></div>Atención al detalle y trabajo ordenado bajo metodologías estructuradas</div>
+        <div class="soft-item"><div class="soft-dot"></div>Comunicación efectiva en entornos académicos y colaborativos</div>
+        <div class="soft-item"><div class="soft-dot"></div>Puntualidad, responsabilidad y compromiso con los objetivos planteados</div>
+        <div class="soft-item"><div class="soft-dot"></div>Lectura técnica en inglés para documentación y recursos especializados</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
